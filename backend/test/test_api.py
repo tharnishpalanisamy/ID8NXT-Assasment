@@ -23,6 +23,24 @@ def row(**overrides):
 
 
 class ApiTests(unittest.TestCase):
+    def test_dashboard_and_assets_are_served_by_fastapi(self):
+        with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory:
+            path = Path(directory) / "usage.json"
+            path.write_text("[]", encoding="utf-8")
+            with TestClient(create_app(path)) as client:
+                page = client.get("/")
+                self.assertEqual(page.status_code, 200)
+                self.assertIn('/static/css/styles.css', page.text)
+                self.assertIn('/static/js/api.js', page.text)
+                self.assertIn('/static/js/dashboard.js', page.text)
+                for asset in (
+                    "/static/css/styles.css",
+                    "/static/js/api.js",
+                    "/static/js/dashboard.js",
+                    "/static/favicon.svg",
+                ):
+                    self.assertEqual(client.get(asset).status_code, 200, asset)
+
     def test_successful_endpoints_filtering_and_public_usage_shape(self):
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory:
             path = Path(directory) / "usage.json"

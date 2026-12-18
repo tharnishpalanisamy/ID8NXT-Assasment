@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f4">
+    <meta name="description" content="PulseOps service usage and operational health dashboard">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <title>PulseOps · Operations overview</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="/static/js/api.js" defer></script>
+    <script src="/static/js/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="PulseOps home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>pulse<span class="brand-light">ops</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="eyebrow">OPERATIONS CONSOLE</span>
+          <span id="source-status" class="status-pill status-loading" role="status" aria-live="polite">
+            <span class="status-dot"></span><span id="source-status-text">Connecting to dataset</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="top" class="dashboard">
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow section-eyebrow">SERVICE HEALTH · GLOBAL VIEW</p>
+            <h1 id="page-title">Good morning.</h1>
+            <p class="page-subtitle">A clear view of usage, reliability and emerging service issues.</p>
+          </div>
+          <div class="heading-note"><span class="live-indicator"></span>Data prepared at application startup</div>
+        </section>
+
+        <section class="global-section" aria-labelledby="kpi-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">AT A GLANCE</p><h2 id="kpi-heading">Overall performance</h2></div>
+            <span class="scope-label">GLOBAL · ALL SERVICES</span>
+          </div>
+          <div id="overview-content" class="kpi-grid" data-state="loading" aria-live="polite">
+            <article class="kpi-card"><span class="kpi-label">Total requests</span><strong class="kpi-value skeleton">&nbsp;</strong><span class="kpi-foot">Across available observations</span></article>
+            <article class="kpi-card"><span class="kpi-label">Weighted error rate</span><strong class="kpi-value skeleton">&nbsp;</strong><span class="kpi-foot">Errors ÷ requests</span></article>
+            <article class="kpi-card"><span class="kpi-label">Valid usage cost</span><strong class="kpi-value skeleton">&nbsp;</strong><span class="kpi-foot">Usage cost, excluding adjustments</span></article>
+            <article class="kpi-card"><span class="kpi-label">Average daily p95</span><strong class="kpi-value skeleton">&nbsp;</strong><span class="kpi-foot">Available daily observations</span></article>
+          </div>
+        </section>
+
+        <section id="quality-section" class="quality-section" aria-labelledby="quality-heading">
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow">DATA CONFIDENCE</p><h2 id="quality-heading">Data quality</h2></div>
+            <button class="text-button" type="button" data-retry="overview">Retry</button>
+          </div>
+          <div id="quality-content" class="quality-grid" data-state="loading" aria-live="polite">
+            <div class="quality-placeholder"><span class="skeleton skeleton-line"></span></div>
+          </div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="services-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">COMPARE PERFORMANCE</p><h2 id="services-heading">Service performance</h2><p class="section-description">Service-level summaries across observed days.</p></div>
+            <div class="section-tools"><span class="scope-label">GLOBAL · ALL SERVICES</span><button class="text-button" type="button" data-retry="services">Retry</button></div>
+          </div>
+          <div class="surface table-surface">
+            <div id="services-content" class="table-scroll" data-state="loading" aria-live="polite">
+              <p class="panel-message loading-message"><span class="spinner" aria-hidden="true"></span>Loading service performance…</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="alerts-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">NEEDS ATTENTION</p><h2 id="alerts-heading">Operational alerts</h2><p class="section-description">Threshold breaches and deterioration across all services.</p></div>
+            <div class="section-tools"><span class="scope-label">GLOBAL · ALL SERVICES</span><button class="text-button" type="button" data-retry="alerts">Retry</button></div>
+          </div>
+          <div id="alerts-content" class="alert-list surface" data-state="loading" aria-live="polite">
+            <p class="panel-message loading-message"><span class="spinner" aria-hidden="true"></span>Loading operational alerts…</p>
+          </div>
+        </section>
+
+        <section class="panel-section activity-section" aria-labelledby="activity-heading">
+          <div class="section-heading activity-heading">
+            <div><p class="eyebrow">DAILY RECORDS</p><h2 id="activity-heading">Service activity</h2><p class="section-description">Source records for one service, with original service names preserved.</p></div>
+            <div class="activity-controls">
+              <label for="service-filter">Service</label>
+              <select id="service-filter" name="service" disabled aria-describedby="activity-scope">
+                <option value="">Loading services…</option>
+              </select>
+              <button id="usage-retry" class="icon-button" type="button" aria-label="Retry service activity" title="Retry service activity" disabled><span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+          <p id="activity-scope" class="scope-hint">Filtered records · does not change global KPIs, service performance or alerts.</p>
+          <div class="surface table-surface">
+            <div id="usage-content" class="table-scroll" data-state="idle" aria-live="polite">
+              <p class="panel-message">Choose a service to view its daily activity.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer"><span>PulseOps</span><span>Operational clarity, at a glance.</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
